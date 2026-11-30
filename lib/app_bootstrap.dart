@@ -16,6 +16,9 @@ import 'package:recycleorigindriver/main.dart';
 
 /// Boots the driver app with guarded initialization and Crashlytics.
 Future<void> bootstrapDriverApp(String envFile) async {
+  // Once the app is running, uncaught async errors (e.g. a rethrow from a
+  // Bloc handler) must be reported, not replace the whole UI.
+  var appStarted = false;
   await runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
@@ -52,10 +55,13 @@ Future<void> bootstrapDriverApp(String envFile) async {
       }
 
       runApp(const MyApp());
+      appStarted = true;
     },
     (error, stack) {
-      _recordFatal(error, stack);
-      runApp(BootstrapErrorApp(error: error));
+      _recordFatal(error, stack, appStarted: appStarted);
+      if (!appStarted) {
+        runApp(BootstrapErrorApp(error: error));
+      }
     },
   );
 }
@@ -137,9 +143,13 @@ void _configureErrorHandlers({bool recordToCrashlytics = false}) {
   };
 }
 
-Future<void> _recordFatal(Object error, StackTrace stack) async {
+Future<void> _recordFatal(
+  Object error,
+  StackTrace stack, {
+  bool appStarted = false,
+}) async {
   developer.log(
-    'Uncaught bootstrap error',
+    appStarted ? 'Uncaught zone error' : 'Uncaught bootstrap error',
     name: 'recycleorigindriver.bootstrap',
     error: error,
     stackTrace: stack,
@@ -148,7 +158,11 @@ Future<void> _recordFatal(Object error, StackTrace stack) async {
     return;
   }
   try {
-    await FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    await FirebaseCrashlytics.instance.recordError(
+      error,
+      stack,
+      fatal: !appStarted,
+    );
   } catch (_) {}
 }
 

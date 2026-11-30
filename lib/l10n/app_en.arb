@@ -505,5 +505,96 @@
   "routeMapZoomOut": "Zoom out",
   "routeMapFitRoute": "Show whole route",
   "routeMapDepotLabel": "Depot",
-  "routeMapLocationUnavailable": "Could not read your location."
+  "routeMapLocationUnavailable": "Could not read your location.",
+  "routeNavigateSheetTitle": "Navigate to stop #{sequence}",
+  "@routeNavigateSheetTitle": {
+    "placeholders": {
+      "sequence": { "type": "int" }
+    }
+  },
+  "routeNavigateRemember": "Always use this app",
+  "routeNavigateOpeningIn": "Opening {app}…",
+  "@routeNavigateOpeningIn": {
+    "placeholders": {
+      "app": { "type": "String" }
+    }
+  },
+  "routeNavigateChangeApp": "Change app",
+  "routeNavigateFullRoute": "Full route in Google Maps",
+  "routeNavigateFullRouteSubtitle": "Next {count} stops as waypoints",
+  "@routeNavigateFullRouteSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "routeNavigateAppleMaps": "Apple Maps",
+  "routeNavigateDeviceMaps": "Maps app",
+  "routeNavigateBrowser": "Google Maps (browser)",
+  "routeNavigateFailed": "Could not open a navigation app.",
+  "routeNextStopTitle": "Next stop",
+  "routeNavigateToNextStop": "Navigate to next stop",
+  "routeAllStopsDone": "All stops are done for today.",
+  "routeRemainingSummary": "Remaining: {distance} · {duration}",
+  "@routeRemainingSummary": {
+    "placeholders": {
+      "distance": { "type": "String" },
+      "duration": { "type": "String" }
+    }
+  },
+  "routeLegSummary": "{distance} · {duration} drive",
+  "@routeLegSummary": {
+    "placeholders": {
+      "distance": { "type": "String" },
+      "duration": { "type": "String" }
+    }
+  },
+  "routeDistanceKm": "{value} km",
+  "@routeDistanceKm": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "routeDistanceM": "{value} m",
+  "@routeDistanceM": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "routeDurationMin": "{minutes} min",
+  "@routeDurationMin": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "routeDurationHourMin": "{hours} h {minutes} min",
+  "@routeDurationHourMin": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "routeReoptimizeTooltip": "Re-optimize from my location",
+  "routeReoptimizeConfirmTitle": "Re-optimize remaining stops?",
+  "routeReoptimizeConfirmMessage": "The order of your open stops will be recalculated from where you are now. Completed, failed and skipped stops stay as they are.",
+  "routeReoptimizeAction": "Re-optimize",
+  "routeReoptimizeDone": "Route updated from your location.",
+  "routeUnassignedTitle": "Not in optimized plan",
+  "routeUnassignedBody": "These stops did not fit today's plan (time window, load or road access). Visit them if you can.",
+  "routeFallbackOrderBanner": "Route optimizer is offline — stops are ordered by distance.",
+  "routeMapStartLabel": "Route start",
+  "routeMapFollowMe": "Follow my location",
+  "routeStopDetailsButton": "Details",
+  "routeArrivalPrompt": "You're near stop #{sequence}. Mark as arrived?",
+  "@routeArrivalPrompt": {
+    "placeholders": {
+      "sequence": { "type": "int" }
+    }
+  },
+  "routeTimeWindow": "Pickup window: {start}–{end}",
+  "@routeTimeWindow": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  }
 }

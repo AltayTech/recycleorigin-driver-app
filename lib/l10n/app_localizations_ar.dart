@@ -1271,4 +1271,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routeMapLocationUnavailable => 'تعذر قراءة موقعك.';
+
+  @override
+  String routeNavigateSheetTitle(int sequence) {
+    return 'التوجّه إلى المحطة رقم $sequence';
+  }
+
+  @override
+  String get routeNavigateRemember => 'استخدم هذا التطبيق دائمًا';
+
+  @override
+  String routeNavigateOpeningIn(String app) {
+    return 'جارٍ فتح $app…';
+  }
+
+  @override
+  String get routeNavigateChangeApp => 'تغيير التطبيق';
+
+  @override
+  String get routeNavigateFullRoute => 'المسار الكامل في خرائط Google';
+
+  @override
+  String routeNavigateFullRouteSubtitle(int count) {
+    return 'المحطات الـ $count التالية كنقاط توقف';
+  }
+
+  @override
+  String get routeNavigateAppleMaps => 'خرائط Apple';
+
+  @override
+  String get routeNavigateDeviceMaps => 'تطبيق الخرائط';
+
+  @override
+  String get routeNavigateBrowser => 'خرائط Google (المتصفح)';
+
+  @override
+  String get routeNavigateFailed => 'تعذّر فتح تطبيق الملاحة.';
+
+  @override
+  String get routeNextStopTitle => 'المحطة التالية';
+
+  @override
+  String get routeNavigateToNextStop => 'التوجّه إلى المحطة التالية';
+
+  @override
+  String get routeAllStopsDone => 'اكتملت جميع محطات اليوم.';
+
+  @override
+  String routeRemainingSummary(String distance, String duration) {
+    return 'المتبقي: $distance · $duration';
+  }
+
+  @override
+  String routeLegSummary(String distance, String duration) {
+    return '$distance · $duration قيادة';
+  }
+
+  @override
+  String routeDistanceKm(String value) {
+    return '$value كم';
+  }
+
+  @override
+  String routeDistanceM(int value) {
+    return '$value م';
+  }
+
+  @override
+  String routeDurationMin(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String routeDurationHourMin(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String get routeReoptimizeTooltip => 'إعادة التحسين من موقعي';
+
+  @override
+  String get routeReoptimizeConfirmTitle => 'إعادة تحسين المحطات المتبقية؟';
+
+  @override
+  String get routeReoptimizeConfirmMessage =>
+      'سيُعاد حساب ترتيب محطاتك المفتوحة من موقعك الحالي. تبقى المحطات المكتملة والفاشلة والمتخطاة كما هي.';
+
+  @override
+  String get routeReoptimizeAction => 'إعادة التحسين';
+
+  @override
+  String get routeReoptimizeDone => 'تم تحديث المسار من موقعك.';
+
+  @override
+  String get routeUnassignedTitle => 'خارج الخطة المحسّنة';
+
+  @override
+  String get routeUnassignedBody =>
+      'لم تتّسع الخطة اليوم لهذه المحطات (النافذة الزمنية أو الحمولة أو الوصول بالطريق). قم بزيارتها إن أمكن.';
+
+  @override
+  String get routeFallbackOrderBanner =>
+      'أداة تحسين المسار غير متصلة — رُتّبت المحطات حسب المسافة.';
+
+  @override
+  String get routeMapStartLabel => 'بداية المسار';
+
+  @override
+  String get routeMapFollowMe => 'تتبّع موقعي';
+
+  @override
+  String get routeStopDetailsButton => 'التفاصيل';
+
+  @override
+  String routeArrivalPrompt(int sequence) {
+    return 'أنت قريب من المحطة رقم $sequence. هل تريد تسجيل الوصول؟';
+  }
+
+  @override
+  String routeTimeWindow(String start, String end) {
+    return 'نافذة الاستلام: $start–$end';
+  }
 }

@@ -8,6 +8,11 @@ String formatStopDateTime(DateTime value) {
       '${GregorianDateFormat.timeHm(local)}';
 }
 
+/// Local 24h time only ("14:05"), for compact ETA lines.
+String formatStopTimeOfDay(DateTime value) {
+  return GregorianDateFormat.timeHm(value.toLocal());
+}
+
 /// Planned arrival, or a same-day arrival–departure window.
 String? formatStopSchedule({DateTime? arrival, DateTime? departure}) {
   if (arrival == null && departure == null) {

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:recycleorigindriver/core/utils/result.dart';
 import 'package:recycleorigindriver/features/route_feature/data/models/driver_route.dart';
+import 'package:recycleorigindriver/features/route_feature/data/models/today_route_result.dart';
 import 'package:recycleorigindriver/features/route_feature/data/repositories/route_repository.dart';
 
 part 'route_event.dart';
@@ -15,6 +16,7 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
     on<RouteStopFailed>(_onFailed);
     on<RouteStopSkipped>(_onSkipped);
     on<RouteStopIncluded>(_onIncluded);
+    on<RouteReoptimizeRequested>(_onReoptimize);
   }
 
   final RouteRepository _repository;
@@ -23,8 +25,35 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
     RouteLoadRequested event,
     Emitter<RouteState> emit,
   ) async {
-    emit(state.copyWith(status: RouteStatus.loading));
+    final silent = event.silent && state.route != null;
+    if (!silent) {
+      emit(state.copyWith(status: RouteStatus.loading));
+    }
     final result = await _repository.fetchTodayRoute(rebuild: event.rebuild);
+    _emitRouteResult(result, emit, keepRouteOnFailure: silent);
+  }
+
+  Future<void> _onReoptimize(
+    RouteReoptimizeRequested event,
+    Emitter<RouteState> emit,
+  ) async {
+    if (state.reoptimizing) return;
+    emit(state.copyWith(reoptimizing: true, clearReoptimizeError: true));
+    final result = await _repository.reoptimize(lat: event.lat, lng: event.lng);
+    switch (result) {
+      case Failure(message: final msg):
+        emit(state.copyWith(reoptimizing: false, reoptimizeError: msg));
+      case Success():
+        _emitRouteResult(result, emit, keepRouteOnFailure: true);
+        emit(state.copyWith(reoptimizing: false));
+    }
+  }
+
+  void _emitRouteResult(
+    Result<TodayRouteResult> result,
+    Emitter<RouteState> emit, {
+    required bool keepRouteOnFailure,
+  }) {
     switch (result) {
       case Success(value: final payload):
         if (!payload.hasRoute) {
@@ -50,6 +79,11 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
           );
         }
       case Failure(message: final msg):
+        if (keepRouteOnFailure) {
+          // Keep the visible route; surface the error as a snackbar.
+          emit(state.copyWith(clearBusy: true, actionError: msg));
+          return;
+        }
         emit(
           state.copyWith(
             status: RouteStatus.failure,
@@ -117,7 +151,7 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
       case Failure(message: final msg):
         emit(state.copyWith(clearBusy: true, actionError: msg));
       case Success():
-        add(RouteLoadRequested());
+        add(RouteLoadRequested(silent: true));
     }
   }
 }

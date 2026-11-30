@@ -24,35 +24,45 @@ class RouteRepository {
     }
     return _client.get<TodayRouteResult>(
       Urls.driverRouteToday,
-      parser: (data) {
-        if (data is! Map<String, dynamic>) {
-          return const TodayRouteResult(
-            emptyMessage: 'Unexpected response from server',
-          );
-        }
-        final dynamic id = data['route_id'];
-        if (id == null) {
-          return TodayRouteResult(
-            emptyMessage:
-                data['message'] as String? ?? 'No route available yet',
-          );
-        }
-        if (id is num && id == 0) {
-          return TodayRouteResult(
-            emptyMessage:
-                data['message'] as String? ?? 'No route available yet',
-          );
-        }
-        final route = DriverRoute.fromJson(data);
-        if (route.stops.isEmpty) {
-          return TodayRouteResult(
-            emptyMessage:
-                data['message'] as String? ?? 'No stops on this route',
-          );
-        }
-        return TodayRouteResult(route: route);
-      },
+      parser: parseTodayRoute,
     );
+  }
+
+  /// Re-optimizes the remaining stops from [lat]/[lng] (driver position) and
+  /// returns the new route. Stop progress is kept by the backend.
+  Future<Result<TodayRouteResult>> reoptimize({double? lat, double? lng}) {
+    return _client.post<TodayRouteResult>(
+      Urls.driverRouteRebuild,
+      data: <String, dynamic>{
+        if (lat != null && lng != null) ...<String, dynamic>{
+          'lat': lat,
+          'lng': lng,
+        },
+      },
+      parser: parseTodayRoute,
+    );
+  }
+
+  /// Maps a GET /driver/route/today (or rebuild) body to a result.
+  static TodayRouteResult parseTodayRoute(dynamic data) {
+    if (data is! Map<String, dynamic>) {
+      return const TodayRouteResult(
+        emptyMessage: 'Unexpected response from server',
+      );
+    }
+    final dynamic id = data['route_id'];
+    if (id == null || (id is num && id == 0)) {
+      return TodayRouteResult(
+        emptyMessage: data['message'] as String? ?? 'No route available yet',
+      );
+    }
+    final route = DriverRoute.fromJson(data);
+    if (route.stops.isEmpty) {
+      return TodayRouteResult(
+        emptyMessage: data['message'] as String? ?? 'No stops on this route',
+      );
+    }
+    return TodayRouteResult(route: route);
   }
 
   Future<Result<void>> markArrived(int stopId) => _mark(stopId, 'arrived');

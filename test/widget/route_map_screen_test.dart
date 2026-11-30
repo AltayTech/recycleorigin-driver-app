@@ -59,7 +59,9 @@ void main() {
     expect(find.byTooltip('Zoom out'), findsOneWidget);
     expect(find.byTooltip('Show whole route'), findsOneWidget);
     expect(find.text('OpenStreetMap'), findsOneWidget);
-    expect(find.byTooltip('Depot'), findsOneWidget);
+    expect(find.byTooltip('Route start'), findsOneWidget);
+    expect(find.text('Next stop'), findsOneWidget);
+    expect(find.text('Navigate'), findsOneWidget);
     expect(find.text('1'), findsWidgets);
     expect(find.text('2'), findsWidgets);
     expect(find.byType(AlertDialog), findsNothing);

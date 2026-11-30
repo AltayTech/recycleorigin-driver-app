@@ -2469,6 +2469,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not read your location.'**
   String get routeMapLocationUnavailable;
+
+  /// No description provided for @routeNavigateSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate to stop #{sequence}'**
+  String routeNavigateSheetTitle(int sequence);
+
+  /// No description provided for @routeNavigateRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Always use this app'**
+  String get routeNavigateRemember;
+
+  /// No description provided for @routeNavigateOpeningIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {app}…'**
+  String routeNavigateOpeningIn(String app);
+
+  /// No description provided for @routeNavigateChangeApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Change app'**
+  String get routeNavigateChangeApp;
+
+  /// No description provided for @routeNavigateFullRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Full route in Google Maps'**
+  String get routeNavigateFullRoute;
+
+  /// No description provided for @routeNavigateFullRouteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {count} stops as waypoints'**
+  String routeNavigateFullRouteSubtitle(int count);
+
+  /// No description provided for @routeNavigateAppleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Maps'**
+  String get routeNavigateAppleMaps;
+
+  /// No description provided for @routeNavigateDeviceMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps app'**
+  String get routeNavigateDeviceMaps;
+
+  /// No description provided for @routeNavigateBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps (browser)'**
+  String get routeNavigateBrowser;
+
+  /// No description provided for @routeNavigateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open a navigation app.'**
+  String get routeNavigateFailed;
+
+  /// No description provided for @routeNextStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop'**
+  String get routeNextStopTitle;
+
+  /// No description provided for @routeNavigateToNextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate to next stop'**
+  String get routeNavigateToNextStop;
+
+  /// No description provided for @routeAllStopsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All stops are done for today.'**
+  String get routeAllStopsDone;
+
+  /// No description provided for @routeRemainingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {distance} · {duration}'**
+  String routeRemainingSummary(String distance, String duration);
+
+  /// No description provided for @routeLegSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} · {duration} drive'**
+  String routeLegSummary(String distance, String duration);
+
+  /// No description provided for @routeDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km'**
+  String routeDistanceKm(String value);
+
+  /// No description provided for @routeDistanceM.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} m'**
+  String routeDistanceM(int value);
+
+  /// No description provided for @routeDurationMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String routeDurationMin(int minutes);
+
+  /// No description provided for @routeDurationHourMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String routeDurationHourMin(int hours, int minutes);
+
+  /// No description provided for @routeReoptimizeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-optimize from my location'**
+  String get routeReoptimizeTooltip;
+
+  /// No description provided for @routeReoptimizeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-optimize remaining stops?'**
+  String get routeReoptimizeConfirmTitle;
+
+  /// No description provided for @routeReoptimizeConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The order of your open stops will be recalculated from where you are now. Completed, failed and skipped stops stay as they are.'**
+  String get routeReoptimizeConfirmMessage;
+
+  /// No description provided for @routeReoptimizeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-optimize'**
+  String get routeReoptimizeAction;
+
+  /// No description provided for @routeReoptimizeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Route updated from your location.'**
+  String get routeReoptimizeDone;
+
+  /// No description provided for @routeUnassignedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in optimized plan'**
+  String get routeUnassignedTitle;
+
+  /// No description provided for @routeUnassignedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These stops did not fit today\'s plan (time window, load or road access). Visit them if you can.'**
+  String get routeUnassignedBody;
+
+  /// No description provided for @routeFallbackOrderBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Route optimizer is offline — stops are ordered by distance.'**
+  String get routeFallbackOrderBanner;
+
+  /// No description provided for @routeMapStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route start'**
+  String get routeMapStartLabel;
+
+  /// No description provided for @routeMapFollowMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my location'**
+  String get routeMapFollowMe;
+
+  /// No description provided for @routeStopDetailsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get routeStopDetailsButton;
+
+  /// No description provided for @routeArrivalPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re near stop #{sequence}. Mark as arrived?'**
+  String routeArrivalPrompt(int sequence);
+
+  /// No description provided for @routeTimeWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup window: {start}–{end}'**
+  String routeTimeWindow(String start, String end);
 }
 
 class _AppLocalizationsDelegate

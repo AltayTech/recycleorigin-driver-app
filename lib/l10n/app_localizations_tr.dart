@@ -1277,4 +1277,126 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routeMapLocationUnavailable => 'Konumunuz okunamadı.';
+
+  @override
+  String routeNavigateSheetTitle(int sequence) {
+    return '#$sequence numaralı durağa git';
+  }
+
+  @override
+  String get routeNavigateRemember => 'Her zaman bu uygulamayı kullan';
+
+  @override
+  String routeNavigateOpeningIn(String app) {
+    return '$app açılıyor…';
+  }
+
+  @override
+  String get routeNavigateChangeApp => 'Uygulamayı değiştir';
+
+  @override
+  String get routeNavigateFullRoute => 'Tüm rota Google Haritalar\'da';
+
+  @override
+  String routeNavigateFullRouteSubtitle(int count) {
+    return 'Sonraki $count durak ara nokta olarak';
+  }
+
+  @override
+  String get routeNavigateAppleMaps => 'Apple Haritalar';
+
+  @override
+  String get routeNavigateDeviceMaps => 'Harita uygulaması';
+
+  @override
+  String get routeNavigateBrowser => 'Google Haritalar (tarayıcı)';
+
+  @override
+  String get routeNavigateFailed => 'Navigasyon uygulaması açılamadı.';
+
+  @override
+  String get routeNextStopTitle => 'Sıradaki durak';
+
+  @override
+  String get routeNavigateToNextStop => 'Sıradaki durağa git';
+
+  @override
+  String get routeAllStopsDone => 'Bugünkü tüm duraklar tamamlandı.';
+
+  @override
+  String routeRemainingSummary(String distance, String duration) {
+    return 'Kalan: $distance · $duration';
+  }
+
+  @override
+  String routeLegSummary(String distance, String duration) {
+    return '$distance · $duration sürüş';
+  }
+
+  @override
+  String routeDistanceKm(String value) {
+    return '$value km';
+  }
+
+  @override
+  String routeDistanceM(int value) {
+    return '$value m';
+  }
+
+  @override
+  String routeDurationMin(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String routeDurationHourMin(int hours, int minutes) {
+    return '$hours sa $minutes dk';
+  }
+
+  @override
+  String get routeReoptimizeTooltip => 'Konumumdan yeniden optimize et';
+
+  @override
+  String get routeReoptimizeConfirmTitle =>
+      'Kalan duraklar yeniden optimize edilsin mi?';
+
+  @override
+  String get routeReoptimizeConfirmMessage =>
+      'Açık duraklarınızın sırası bulunduğunuz yerden yeniden hesaplanacak. Tamamlanan, başarısız ve atlanan duraklar olduğu gibi kalır.';
+
+  @override
+  String get routeReoptimizeAction => 'Yeniden optimize et';
+
+  @override
+  String get routeReoptimizeDone => 'Rota konumunuza göre güncellendi.';
+
+  @override
+  String get routeUnassignedTitle => 'Optimize plana dahil değil';
+
+  @override
+  String get routeUnassignedBody =>
+      'Bu duraklar bugünkü plana sığmadı (zaman aralığı, yük veya yol erişimi). Mümkünse uğrayın.';
+
+  @override
+  String get routeFallbackOrderBanner =>
+      'Rota optimize edici çevrimdışı — duraklar mesafeye göre sıralandı.';
+
+  @override
+  String get routeMapStartLabel => 'Rota başlangıcı';
+
+  @override
+  String get routeMapFollowMe => 'Konumumu takip et';
+
+  @override
+  String get routeStopDetailsButton => 'Ayrıntılar';
+
+  @override
+  String routeArrivalPrompt(int sequence) {
+    return '#$sequence numaralı durağa yakınsınız. Varıldı olarak işaretlensin mi?';
+  }
+
+  @override
+  String routeTimeWindow(String start, String end) {
+    return 'Alım aralığı: $start–$end';
+  }
 }

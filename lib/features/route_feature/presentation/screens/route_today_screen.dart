@@ -11,11 +11,13 @@ import 'package:recycleorigindriver/core/theme/theme_context.dart';
 import 'package:recycleorigindriver/features/route_feature/data/models/driver_route.dart';
 import 'package:recycleorigindriver/features/route_feature/data/repositories/route_repository.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/bloc/route_bloc.dart';
+import 'package:recycleorigindriver/features/route_feature/presentation/route_format.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/route_list_view_options.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/route_tracking_coordinator.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/route_tracking_lifecycle.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/screens/route_map_screen.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/screens/stop_detail_screen.dart';
+import 'package:recycleorigindriver/features/route_feature/presentation/widgets/navigation_launcher_sheet.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/widgets/stop_status_chip.dart';
 import 'package:recycleorigindriver/l10n/app_localizations.dart';
 import 'package:recycleorigindriver/l10n/l10n.dart';
@@ -179,6 +181,58 @@ class _RouteTodayViewState extends State<_RouteTodayView> {
   Future<void> _onEnableLocation() async {
     _declinedThisSession = false;
     await _syncTracking(context.read<RouteBloc>().state);
+  }
+
+  Future<void> _confirmReoptimize() async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.routeReoptimizeConfirmTitle),
+        content: Text(l10n.routeReoptimizeConfirmMessage),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancelLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.routeReoptimizeAction),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) {
+      return;
+    }
+    // Best effort: without a fix the backend uses the last reported position.
+    GeoOrigin? here;
+    if (await _tracker.hasPermission()) {
+      try {
+        final pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+          ),
+        ).timeout(const Duration(seconds: 8));
+        here = (lat: pos.latitude, lng: pos.longitude);
+      } on Exception {
+        here = null;
+      }
+    }
+    if (!mounted) {
+      return;
+    }
+    context.read<RouteBloc>().add(
+      RouteReoptimizeRequested(lat: here?.lat, lng: here?.lng),
+    );
+  }
+
+  void _showSnack(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+      );
   }
 
   Future<void> _showSortSheet(AppLocalizations l10n) async {
@@ -407,12 +461,55 @@ class _RouteTodayViewState extends State<_RouteTodayView> {
     final l10n = context.l10n;
     final isDev = AppConfig.environment == 'development' || kDebugMode;
 
-    return BlocListener<RouteBloc, RouteState>(
-      listener: (context, state) => _syncTracking(state),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<RouteBloc, RouteState>(
+          listener: (context, state) => _syncTracking(state),
+        ),
+        BlocListener<RouteBloc, RouteState>(
+          listenWhen: (prev, next) =>
+              (prev.reoptimizing && !next.reoptimizing) ||
+              (next.actionError != null &&
+                  next.actionError != prev.actionError),
+          listener: (context, state) {
+            if (state.reoptimizeError != null) {
+              _showSnack(state.reoptimizeError!);
+            } else if (state.actionError != null) {
+              _showSnack(state.actionError!);
+            } else {
+              _showSnack(l10n.routeReoptimizeDone);
+            }
+          },
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.routeTodayTitle),
           actions: <Widget>[
+            BlocBuilder<RouteBloc, RouteState>(
+              buildWhen: (p, n) =>
+                  p.reoptimizing != n.reoptimizing || p.route != n.route,
+              builder: (context, state) {
+                if (state.route?.nextStop == null) {
+                  return const SizedBox.shrink();
+                }
+                if (state.reoptimizing) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 14),
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  );
+                }
+                return IconButton(
+                  tooltip: l10n.routeReoptimizeTooltip,
+                  icon: const Icon(Icons.alt_route_rounded),
+                  onPressed: _confirmReoptimize,
+                );
+              },
+            ),
             if (isDev)
               IconButton(
                 tooltip: l10n.routeRebuildTooltip,
@@ -424,14 +521,20 @@ class _RouteTodayViewState extends State<_RouteTodayView> {
                 },
               ),
             IconButton(
+              tooltip: l10n.routeMapTitle,
               icon: const Icon(Icons.map_outlined),
               onPressed: () {
-                final route = context.read<RouteBloc>().state.route;
+                final bloc = context.read<RouteBloc>();
+                final route = bloc.state.route;
                 if (route != null) {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) => RouteMapScreen(route: route),
+                      builder: (_) => RouteMapScreen(
+                        route: route,
+                        bloc: bloc,
+                        tracking: _tracker,
+                      ),
                     ),
                   );
                 }
@@ -553,14 +656,46 @@ class _RouteTodayViewState extends State<_RouteTodayView> {
                               value: work.isEmpty ? 0 : completed / work.length,
                               color: context.brandPrimary,
                             ),
+                            if (route.remainingDistanceM > 0) ...<Widget>[
+                              const SizedBox(height: 6),
+                              Text(
+                                l10n.routeRemainingSummary(
+                                  formatRouteDistance(
+                                    l10n,
+                                    route.remainingDistanceM,
+                                  ),
+                                  formatRouteDuration(
+                                    l10n,
+                                    route.remainingDurationS,
+                                  ),
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
                           ],
                         ),
                       ),
+                      if (route.isFallbackOrder)
+                        _NoticeRow(
+                          icon: Icons.info_outline,
+                          text: l10n.routeFallbackOrderBanner,
+                        ),
+                      if (route.unassignedStops.isNotEmpty)
+                        _NoticeRow(
+                          icon: Icons.warning_amber_rounded,
+                          text:
+                              '${l10n.routeUnassignedTitle}: '
+                              '${l10n.routeUnassignedBody}',
+                        ),
+                      if (route.nextStop != null)
+                        _NextStopCard(route: route, stop: route.nextStop!),
                       _buildListToolbar(l10n),
                       Expanded(
                         child: RefreshIndicator(
                           onRefresh: () async {
-                            context.read<RouteBloc>().add(RouteLoadRequested());
+                            context.read<RouteBloc>().add(
+                              RouteLoadRequested(silent: true),
+                            );
                           },
                           child: visible.isEmpty
                               ? ListView(
@@ -665,8 +800,32 @@ class _StopCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(stop.customer.name),
+              if (stop.isOpen && formatStopLeg(l10n, stop) != null) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(
+                  formatStopLeg(l10n, stop)!,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
               const SizedBox(height: 4),
-              StopStatusChip(status: stop.status),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: <Widget>[
+                  StopStatusChip(status: stop.status),
+                  if (stop.unassigned && stop.isOpen)
+                    Chip(
+                      visualDensity: VisualDensity.compact,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      avatar: const Icon(
+                        Icons.warning_amber_rounded,
+                        size: 16,
+                        color: Colors.orange,
+                      ),
+                      label: Text(l10n.routeUnassignedTitle),
+                    ),
+                ],
+              ),
             ],
           ),
           isThreeLine: true,
@@ -713,3 +872,117 @@ class _StopCard extends StatelessWidget {
 }
 
 enum _StopMenuAction { skip, include }
+
+class _NoticeRow extends StatelessWidget {
+  const _NoticeRow({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Icon(icon, size: 18, color: theme.colorScheme.tertiary),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text, style: theme.textTheme.bodySmall)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Prominent card for the stop to drive to now, with one-tap navigation.
+class _NextStopCard extends StatelessWidget {
+  const _NextStopCard({required this.route, required this.stop});
+
+  final DriverRoute route;
+  final RouteStop stop;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final leg = formatStopLeg(l10n, stop);
+    final busy = context.select<RouteBloc, bool>(
+      (b) => b.state.busyStopId == stop.stopId,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: theme.colorScheme.primaryContainer,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => BlocProvider.value(
+                value: context.read<RouteBloc>(),
+                child: StopDetailScreen(stop: stop),
+              ),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+            child: Row(
+              children: <Widget>[
+                CircleAvatar(
+                  backgroundColor: context.brandPrimary,
+                  foregroundColor: Colors.white,
+                  child: Text('${stop.sequence}'),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.routeNextStopTitle,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        stop.address,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      if (leg != null)
+                        Text(leg, style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                GestureDetector(
+                  onLongPress: () => showNavigationLauncherSheet(
+                    context,
+                    stop,
+                    forceChooser: true,
+                    upcoming: route.upcomingStops,
+                  ),
+                  child: FilledButton.icon(
+                    onPressed: busy
+                        ? null
+                        : () => showNavigationLauncherSheet(
+                            context,
+                            stop,
+                            upcoming: route.upcomingStops,
+                          ),
+                    icon: const Icon(Icons.navigation_rounded),
+                    label: Text(l10n.routeNavigateButton),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

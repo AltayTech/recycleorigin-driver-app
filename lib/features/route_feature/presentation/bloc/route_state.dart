@@ -10,6 +10,8 @@ class RouteState {
     this.hint,
     this.busyStopId,
     this.actionError,
+    this.reoptimizing = false,
+    this.reoptimizeError,
   });
 
   final RouteStatus status;
@@ -23,6 +25,12 @@ class RouteState {
   /// User-facing error from the last stop mutation.
   final String? actionError;
 
+  /// A re-optimization request is running.
+  final bool reoptimizing;
+
+  /// User-facing error from the last re-optimization.
+  final String? reoptimizeError;
+
   bool get isStopActionBusy => busyStopId != null;
 
   RouteState copyWith({
@@ -35,6 +43,9 @@ class RouteState {
     bool clearBusy = false,
     String? actionError,
     bool clearActionError = false,
+    bool? reoptimizing,
+    String? reoptimizeError,
+    bool clearReoptimizeError = false,
   }) {
     return RouteState(
       status: status ?? this.status,
@@ -43,6 +54,10 @@ class RouteState {
       hint: clearHint ? null : (hint ?? this.hint),
       busyStopId: clearBusy ? null : (busyStopId ?? this.busyStopId),
       actionError: clearActionError ? null : (actionError ?? this.actionError),
+      reoptimizing: reoptimizing ?? this.reoptimizing,
+      reoptimizeError: clearReoptimizeError
+          ? null
+          : (reoptimizeError ?? this.reoptimizeError),
     );
   }
 }

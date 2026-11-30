@@ -38,16 +38,44 @@ class StopDetailScreen extends StatelessWidget {
     final l10n = context.l10n;
     return BlocConsumer<RouteBloc, RouteState>(
       listenWhen: (prev, next) =>
-          next.actionError != null && next.actionError != prev.actionError,
+          (next.actionError != null && next.actionError != prev.actionError) ||
+          (_currentStop(prev).isOpen && !_currentStop(next).isOpen),
       listener: (context, state) {
         final msg = state.actionError;
-        if (msg == null || msg.isEmpty) {
+        if (msg != null && msg.isNotEmpty) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+            );
+          return;
+        }
+        // This stop was just finished: offer to drive on to the next one.
+        final route = state.route;
+        final next = route?.nextStop;
+        if (route == null || next == null) {
           return;
         }
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 8),
+              content: Text('${l10n.routeNextStopTitle}: ${next.address}'),
+              action: SnackBarAction(
+                label: l10n.routeNavigateButton,
+                onPressed: () {
+                  if (context.mounted) {
+                    showNavigationLauncherSheet(
+                      context,
+                      next,
+                      upcoming: route.upcomingStops,
+                    );
+                  }
+                },
+              ),
+            ),
           );
       },
       builder: (context, state) {
@@ -86,12 +114,22 @@ class StopDetailScreen extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 16),
-                    FilledButton.tonalIcon(
-                      onPressed: busy
+                    GestureDetector(
+                      onLongPress: busy
                           ? null
-                          : () => showNavigationLauncherSheet(context, current),
-                      icon: const Icon(Icons.navigation_rounded),
-                      label: Text(l10n.routeNavigateButton),
+                          : () => showNavigationLauncherSheet(
+                              context,
+                              current,
+                              forceChooser: true,
+                            ),
+                      child: FilledButton.tonalIcon(
+                        onPressed: busy
+                            ? null
+                            : () =>
+                                  showNavigationLauncherSheet(context, current),
+                        icon: const Icon(Icons.navigation_rounded),
+                        label: Text(l10n.routeNavigateButton),
+                      ),
                     ),
                   ],
                 ),

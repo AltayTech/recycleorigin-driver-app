@@ -1274,4 +1274,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeMapLocationUnavailable => 'Could not read your location.';
+
+  @override
+  String routeNavigateSheetTitle(int sequence) {
+    return 'Navigate to stop #$sequence';
+  }
+
+  @override
+  String get routeNavigateRemember => 'Always use this app';
+
+  @override
+  String routeNavigateOpeningIn(String app) {
+    return 'Opening $app…';
+  }
+
+  @override
+  String get routeNavigateChangeApp => 'Change app';
+
+  @override
+  String get routeNavigateFullRoute => 'Full route in Google Maps';
+
+  @override
+  String routeNavigateFullRouteSubtitle(int count) {
+    return 'Next $count stops as waypoints';
+  }
+
+  @override
+  String get routeNavigateAppleMaps => 'Apple Maps';
+
+  @override
+  String get routeNavigateDeviceMaps => 'Maps app';
+
+  @override
+  String get routeNavigateBrowser => 'Google Maps (browser)';
+
+  @override
+  String get routeNavigateFailed => 'Could not open a navigation app.';
+
+  @override
+  String get routeNextStopTitle => 'Next stop';
+
+  @override
+  String get routeNavigateToNextStop => 'Navigate to next stop';
+
+  @override
+  String get routeAllStopsDone => 'All stops are done for today.';
+
+  @override
+  String routeRemainingSummary(String distance, String duration) {
+    return 'Remaining: $distance · $duration';
+  }
+
+  @override
+  String routeLegSummary(String distance, String duration) {
+    return '$distance · $duration drive';
+  }
+
+  @override
+  String routeDistanceKm(String value) {
+    return '$value km';
+  }
+
+  @override
+  String routeDistanceM(int value) {
+    return '$value m';
+  }
+
+  @override
+  String routeDurationMin(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String routeDurationHourMin(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get routeReoptimizeTooltip => 'Re-optimize from my location';
+
+  @override
+  String get routeReoptimizeConfirmTitle => 'Re-optimize remaining stops?';
+
+  @override
+  String get routeReoptimizeConfirmMessage =>
+      'The order of your open stops will be recalculated from where you are now. Completed, failed and skipped stops stay as they are.';
+
+  @override
+  String get routeReoptimizeAction => 'Re-optimize';
+
+  @override
+  String get routeReoptimizeDone => 'Route updated from your location.';
+
+  @override
+  String get routeUnassignedTitle => 'Not in optimized plan';
+
+  @override
+  String get routeUnassignedBody =>
+      'These stops did not fit today\'s plan (time window, load or road access). Visit them if you can.';
+
+  @override
+  String get routeFallbackOrderBanner =>
+      'Route optimizer is offline — stops are ordered by distance.';
+
+  @override
+  String get routeMapStartLabel => 'Route start';
+
+  @override
+  String get routeMapFollowMe => 'Follow my location';
+
+  @override
+  String get routeStopDetailsButton => 'Details';
+
+  @override
+  String routeArrivalPrompt(int sequence) {
+    return 'You\'re near stop #$sequence. Mark as arrived?';
+  }
+
+  @override
+  String routeTimeWindow(String start, String end) {
+    return 'Pickup window: $start–$end';
+  }
 }
