@@ -40,6 +40,12 @@ android {
 
     lintOptions {
         disable 'InvalidPackage'
+        // lintVitalAnalyzeRelease crashes inside firebase_core (lint
+        // NoSuchMethodError in JavaDocParser with AGP 9.3 / Kotlin 2.4).
+        // Same setting as the customer app: Flutter release quality is
+        // gated by dart analyze / tests, not Android lint.
+        checkReleaseBuilds false
+        abortOnError false
     }
 
     compileOptions {
