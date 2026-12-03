@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources looked up by name from Dart (Geolocator / flutter_local_notifications).
+     shrinkResources cannot see those references and would strip them; without
+     the small icon Android replaces the on-route notification with a generic,
+     swipeable "app is running" one. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_location_sharing" />

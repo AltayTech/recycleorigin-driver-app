@@ -140,7 +140,7 @@ After you upload the AAB:
 > the driver opens **My route** for a day that still has pickups, accepts
 > the in-app location disclosure, and grants **While using the app**.
 > Sharing continues while they navigate, collect, or leave the app so the
-> operations team can see the vehicle. An ongoing, non-dismissible
+> operations team can see the vehicle. An ongoing
 > status-bar notification ("On route — location sharing") stays visible
 > until every stop is completed/failed or the driver signs out.
 
@@ -185,8 +185,7 @@ assigned stop. The disclosure dialog **must** be readable in the video.
 5. Allow **While using the app** (not "all the time"). Allow notifications
    if Android 13+ asks.
 6. Show the in-app banner that precise location is being shared.
-7. Press **Home**. Pull down the shade and show the **ongoing** notification
-   that cannot be swiped away.
+7. Press **Home**. Pull down the shade and show the **ongoing** "On route — location sharing" notification.
 8. Return to the app, complete or fail remaining stops (or sign out).
 9. Show that the notification is gone.
 
