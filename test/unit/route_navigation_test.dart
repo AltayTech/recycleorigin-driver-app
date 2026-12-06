@@ -106,6 +106,24 @@ void main() {
       expect(route.stops.single.windowEnd, DateTime.utc(2026, 11, 26, 9));
     });
 
+    test('degraded flag from backend marks fallback order', () {
+      final route = DriverRoute.fromJson(<String, dynamic>{
+        'route_id': 2,
+        'algorithm': 'some_future_fallback',
+        'degraded': true,
+        'depot': <String, dynamic>{'lat': 41.0, 'lng': 29.0},
+        'stops': <dynamic>[],
+      });
+      expect(route.degraded, isTrue);
+      expect(route.isFallbackOrder, isTrue);
+      final optimized = DriverRoute.fromJson(<String, dynamic>{
+        'route_id': 3,
+        'algorithm': 'ortools_vrptw',
+        'depot': <String, dynamic>{'lat': 41.0, 'lng': 29.0},
+      });
+      expect(optimized.isFallbackOrder, isFalse);
+    });
+
     test('older payload without start uses depot', () {
       final route = RouteRepository.parseTodayRoute(<String, dynamic>{
         'route_id': 1,

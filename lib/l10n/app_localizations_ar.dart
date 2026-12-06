@@ -1368,11 +1368,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routeUnassignedBody =>
-      'لم تتّسع الخطة اليوم لهذه المحطات (النافذة الزمنية أو الحمولة أو الوصول بالطريق). قم بزيارتها إن أمكن.';
+      'لم تتّسع الخطة اليوم لهذه المحطات (النافذة الزمنية أو الحمولة أو الوصول بالطريق أو الحد اليومي للمحطات). قم بزيارتها إن أمكن.';
 
   @override
   String get routeFallbackOrderBanner =>
-      'أداة تحسين المسار غير متصلة — رُتّبت المحطات حسب المسافة.';
+      'أداة تحسين المسار غير متصلة — رُتّبت المحطات حسب الفترة الزمنية والمسافة.';
 
   @override
   String get routeMapStartLabel => 'بداية المسار';

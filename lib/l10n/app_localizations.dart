@@ -2623,13 +2623,13 @@ abstract class AppLocalizations {
   /// No description provided for @routeUnassignedBody.
   ///
   /// In en, this message translates to:
-  /// **'These stops did not fit today\'s plan (time window, load or road access). Visit them if you can.'**
+  /// **'These stops did not fit today\'s plan (time window, load, road access or the daily stop limit). Visit them if you can.'**
   String get routeUnassignedBody;
 
   /// No description provided for @routeFallbackOrderBanner.
   ///
   /// In en, this message translates to:
-  /// **'Route optimizer is offline — stops are ordered by distance.'**
+  /// **'Route optimizer is offline — stops are ordered by time slot and distance.'**
   String get routeFallbackOrderBanner;
 
   /// No description provided for @routeMapStartLabel.

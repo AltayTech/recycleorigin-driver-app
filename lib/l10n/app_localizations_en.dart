@@ -1371,11 +1371,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeUnassignedBody =>
-      'These stops did not fit today\'s plan (time window, load or road access). Visit them if you can.';
+      'These stops did not fit today\'s plan (time window, load, road access or the daily stop limit). Visit them if you can.';
 
   @override
   String get routeFallbackOrderBanner =>
-      'Route optimizer is offline — stops are ordered by distance.';
+      'Route optimizer is offline — stops are ordered by time slot and distance.';
 
   @override
   String get routeMapStartLabel => 'Route start';

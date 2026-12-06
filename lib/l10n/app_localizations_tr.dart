@@ -1375,11 +1375,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routeUnassignedBody =>
-      'Bu duraklar bugünkü plana sığmadı (zaman aralığı, yük veya yol erişimi). Mümkünse uğrayın.';
+      'Bu duraklar bugünkü plana sığmadı (zaman aralığı, yük, yol erişimi veya günlük durak sınırı). Mümkünse uğrayın.';
 
   @override
   String get routeFallbackOrderBanner =>
-      'Rota optimize edici çevrimdışı — duraklar mesafeye göre sıralandı.';
+      'Rota optimize edici çevrimdışı — duraklar zaman aralığına ve mesafeye göre sıralandı.';
 
   @override
   String get routeMapStartLabel => 'Rota başlangıcı';

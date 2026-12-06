@@ -14,6 +14,7 @@ class DriverRoute {
     this.geometry,
     this.totalDistanceM = 0,
     this.totalDurationS = 0,
+    this.degraded = false,
   });
 
   factory DriverRoute.fromJson(Map<String, dynamic> json) {
@@ -36,6 +37,7 @@ class DriverRoute {
       geometry: (geometry == null || geometry.isEmpty) ? null : geometry,
       totalDistanceM: (json['total_distance_m'] as num?)?.toInt() ?? 0,
       totalDurationS: (json['total_duration_s'] as num?)?.toInt() ?? 0,
+      degraded: json['degraded'] as bool? ?? false,
       stops: stopsJson
           .map((e) => RouteStop.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -58,6 +60,10 @@ class DriverRoute {
   final int totalDistanceM;
   final int totalDurationS;
 
+  /// Set by the backend when the optimizer was unavailable and a simple
+  /// fallback ordered the stops.
+  final bool degraded;
+
   /// Where the optimized path begins (driver position when it was built).
   RouteDepot get start => reportedStart ?? depot;
 
@@ -65,7 +71,8 @@ class DriverRoute {
   List<LatLng> get roadPath => decodePolyline(geometry);
 
   /// True when the order came from the greedy fallback (optimizer offline).
-  bool get isFallbackOrder => algorithm == 'nearest_neighbor_fallback';
+  bool get isFallbackOrder =>
+      degraded || algorithm == 'nearest_neighbor_fallback';
 
   /// The next stop to drive to: first arrived/pending planned stop by
   /// sequence; falls back to unassigned open stops.
