@@ -451,7 +451,7 @@
   "routeStopDoneBanner": "Bu durak tamamlandı.",
   "routeStopFailedBanner": "Bu durak başarısız işaretlendi.",
   "routeStopSkippedBanner": "Bu durak atlandı. Bugün gidecekseniz yeniden ekleyin.",
-  "routeCompleteHint": "Koleksiyon sekmesinde teslim almayı onaylayın, sonra durağı tamamlayın.",
+  "routeCompleteHint": "Ağırlıkları girip teslim almayı onaylamak için Durağı tamamla düğmesine dokunun.",
   "routeItemsLabel": "Kalemler",
   "routeLocationPermissionBanner": "Seferdeyken, uygulama kullanımda değilken bile sevkiyatın sizi görebilmesi için kesin konum gerekir. Paylaşım açıkken bildirim kalır.",
   "routeLocationPermissionAction": "Etkinleştir",

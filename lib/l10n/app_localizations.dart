@@ -2257,7 +2257,7 @@ abstract class AppLocalizations {
   /// No description provided for @routeCompleteHint.
   ///
   /// In en, this message translates to:
-  /// **'Confirm pickup on Collection, then mark this stop complete.'**
+  /// **'Tap Mark complete to enter the weights and confirm the pickup.'**
   String get routeCompleteHint;
 
   /// No description provided for @routeItemsLabel.

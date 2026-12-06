@@ -1166,7 +1166,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get routeCompleteHint =>
-      'Koleksiyon sekmesinde teslim almayı onaylayın, sonra durağı tamamlayın.';
+      'Ağırlıkları girip teslim almayı onaylamak için Durağı tamamla düğmesine dokunun.';
 
   @override
   String get routeItemsLabel => 'Kalemler';

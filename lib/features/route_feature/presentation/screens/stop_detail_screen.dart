@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:recycleorigindriver/core/theme/theme_context.dart';
+import 'package:recycleorigindriver/features/collect_feature/presentation/screens/collect_detail_screen.dart';
 import 'package:recycleorigindriver/features/collect_feature/presentation/widgets/pickup_location_preview_card.dart';
 import 'package:recycleorigindriver/features/route_feature/data/models/driver_route.dart';
 import 'package:recycleorigindriver/features/route_feature/presentation/bloc/route_bloc.dart';
@@ -502,28 +503,16 @@ class _ActiveActions extends StatelessWidget {
     );
   }
 
+  /// A stop is complete only once its pickup is recorded with weights: open
+  /// the pickup screen, where confirming the pickup also completes the stop
+  /// on the server, then reload the route to show the new status.
   Future<void> _confirmComplete(BuildContext context) async {
-    final l10n = this.l10n;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.routeConfirmCompleteTitle),
-        content: Text(l10n.routeConfirmCompleteMessage),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancelLabel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.confirmLabel),
-          ),
-        ],
-      ),
+    final bloc = context.read<RouteBloc>();
+    await Navigator.of(context).pushNamed(
+      CollectDetailScreen.routeName,
+      arguments: stop.requestId,
     );
-    if (ok == true && context.mounted) {
-      context.read<RouteBloc>().add(RouteStopCompleted(stop.stopId));
-    }
+    bloc.add(RouteLoadRequested(silent: true));
   }
 
   Future<void> _confirmSkip(BuildContext context) async {

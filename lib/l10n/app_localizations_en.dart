@@ -1163,7 +1163,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeCompleteHint =>
-      'Confirm pickup on Collection, then mark this stop complete.';
+      'Tap Mark complete to enter the weights and confirm the pickup.';
 
   @override
   String get routeItemsLabel => 'Items';

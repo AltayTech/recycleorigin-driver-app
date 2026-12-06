@@ -470,7 +470,7 @@
   "routeStopDoneBanner": "This stop is complete.",
   "routeStopFailedBanner": "This stop was marked unsuccessful.",
   "routeStopSkippedBanner": "This stop is skipped. Add it back if you will visit it today.",
-  "routeCompleteHint": "Confirm pickup on Collection, then mark this stop complete.",
+  "routeCompleteHint": "Tap Mark complete to enter the weights and confirm the pickup.",
   "routeItemsLabel": "Items",
   "routeLocationPermissionBanner": "Precise location is needed so dispatch can see you on route, including when the app is not in use. A notification stays on while sharing.",
   "routeLocationPermissionAction": "Enable",

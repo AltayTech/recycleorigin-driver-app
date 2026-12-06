@@ -399,7 +399,7 @@
   "routeStopDoneBanner": "هذه المحطة مكتملة.",
   "routeStopFailedBanner": "تم تعليم هذه المحطة كغير ناجحة.",
   "routeStopSkippedBanner": "تم تخطي هذه المحطة. أعدها إذا كنت ستزورها اليوم.",
-  "routeCompleteHint": "أكّد الاستلام في التجميع، ثم علّم المحطة مكتملة.",
+  "routeCompleteHint": "اضغط تأكيد الإكمال لإدخال الأوزان وتأكيد الاستلام.",
   "routeItemsLabel": "العناصر",
   "routeLocationPermissionBanner": "يلزم الموقع الدقيق ليتمكن فريق التوزيع من رؤيتك أثناء المسار، حتى عندما لا يكون التطبيق قيد الاستخدام. يبقى إشعار ظاهرًا أثناء المشاركة.",
   "routeLocationPermissionAction": "تفعيل",

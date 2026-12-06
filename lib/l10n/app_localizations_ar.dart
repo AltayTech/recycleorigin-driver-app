@@ -1160,7 +1160,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routeCompleteHint =>
-      'أكّد الاستلام في التجميع، ثم علّم المحطة مكتملة.';
+      'اضغط تأكيد الإكمال لإدخال الأوزان وتأكيد الاستلام.';
 
   @override
   String get routeItemsLabel => 'العناصر';
