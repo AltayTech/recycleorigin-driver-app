@@ -12,6 +12,7 @@ bool shouldTrackDriverRoute(RouteState state) {
   switch (state.status) {
     case RouteStatus.loaded:
     case RouteStatus.loading:
+    case RouteStatus.building:
     case RouteStatus.failure:
       final route = state.route;
       return route != null && hasActiveRouteStops(route);

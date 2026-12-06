@@ -2086,6 +2086,18 @@ abstract class AppLocalizations {
   /// **'Unknown error'**
   String get routeUnknownError;
 
+  /// No description provided for @routeBuildingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Building your route…'**
+  String get routeBuildingTitle;
+
+  /// No description provided for @routeBuildingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the best order for today\'s pickups. This takes a few seconds.'**
+  String get routeBuildingBody;
+
   /// No description provided for @routeEmptyTitle.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:recycleorigindriver/core/utils/result.dart';
@@ -9,7 +11,8 @@ part 'route_event.dart';
 part 'route_state.dart';
 
 class RouteBloc extends Bloc<RouteEvent, RouteState> {
-  RouteBloc(this._repository) : super(const RouteState()) {
+  RouteBloc(this._repository, {this.maxPolls = 20, this.pollDelay})
+    : super(const RouteState()) {
     on<RouteLoadRequested>(_onLoad);
     on<RouteStopArrived>(_onArrived);
     on<RouteStopCompleted>(_onCompleted);
@@ -21,11 +24,44 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
 
   final RouteRepository _repository;
 
+  /// How many times to re-ask while the backend builds the route
+  /// (about a minute at the default 3 s).
+  final int maxPolls;
+
+  /// Overrides the server's retry delay (tests).
+  final Duration? pollDelay;
+
+  Timer? _pollTimer;
+  int _polls = 0;
+
+  /// Re-fetches silently while the route is building or refreshing.
+  void _schedulePoll(int retryAfterSeconds) {
+    _pollTimer?.cancel();
+    if (_polls >= maxPolls || isClosed) return;
+    _polls++;
+    _pollTimer = Timer(
+      pollDelay ?? Duration(seconds: retryAfterSeconds),
+      () {
+        if (!isClosed) add(RouteLoadRequested(silent: true));
+      },
+    );
+  }
+
+  @override
+  Future<void> close() {
+    _pollTimer?.cancel();
+    return super.close();
+  }
+
   Future<void> _onLoad(
     RouteLoadRequested event,
     Emitter<RouteState> emit,
   ) async {
-    final silent = event.silent && state.route != null;
+    if (!event.silent) {
+      _polls = 0; // a user refresh restarts polling
+    }
+    final silent = event.silent &&
+        (state.route != null || state.status == RouteStatus.building);
     if (!silent) {
       emit(state.copyWith(status: RouteStatus.loading));
     }
@@ -56,6 +92,24 @@ class RouteBloc extends Bloc<RouteEvent, RouteState> {
   }) {
     switch (result) {
       case Success(value: final payload):
+        if (payload.building) {
+          emit(
+            state.copyWith(
+              status: RouteStatus.building,
+              hint: payload.emptyMessage,
+              clearBusy: true,
+              clearActionError: true,
+            ),
+          );
+          _schedulePoll(payload.retryAfterSeconds);
+          return;
+        }
+        if (payload.route?.refreshing ?? false) {
+          _schedulePoll(3);
+        } else {
+          _pollTimer?.cancel();
+          _polls = 0;
+        }
         if (!payload.hasRoute) {
           emit(
             state.copyWith(

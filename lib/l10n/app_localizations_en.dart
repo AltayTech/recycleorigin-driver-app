@@ -1065,6 +1065,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeUnknownError => 'Unknown error';
 
   @override
+  String get routeBuildingTitle => 'Building your route…';
+
+  @override
+  String get routeBuildingBody =>
+      'Finding the best order for today\'s pickups. This takes a few seconds.';
+
+  @override
   String get routeEmptyTitle => 'No route yet';
 
   @override

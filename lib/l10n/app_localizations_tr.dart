@@ -1068,6 +1068,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get routeUnknownError => 'Bilinmeyen hata';
 
   @override
+  String get routeBuildingTitle => 'Rotanız hazırlanıyor…';
+
+  @override
+  String get routeBuildingBody =>
+      'Bugünkü toplamalar için en iyi sıra bulunuyor. Bu birkaç saniye sürer.';
+
+  @override
   String get routeEmptyTitle => 'Henüz rota yok';
 
   @override

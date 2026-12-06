@@ -1062,6 +1062,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get routeUnknownError => 'خطأ غير معروف';
 
   @override
+  String get routeBuildingTitle => 'جارٍ إنشاء مسارك…';
+
+  @override
+  String get routeBuildingBody =>
+      'نبحث عن أفضل ترتيب لعمليات الاستلام اليوم. يستغرق ذلك بضع ثوانٍ.';
+
+  @override
   String get routeEmptyTitle => 'لا يوجد مسار بعد';
 
   @override

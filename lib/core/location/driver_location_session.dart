@@ -68,7 +68,9 @@ class _DriverLocationSessionState extends State<DriverLocationSession>
     }
     if (shouldStopTrackingAfterRouteFetch(
       isTracking: _tracking.isTracking,
-      fetchFailed: result.isFailure,
+      // "Building" is not an answer yet: keep sharing until the route exists.
+      fetchFailed:
+          result.isFailure || (result.valueOrNull?.building ?? false),
       route: result.valueOrNull?.route,
     )) {
       await _tracking.stop();

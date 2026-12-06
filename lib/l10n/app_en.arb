@@ -421,6 +421,8 @@
   "routeRebuildTooltip": "Rebuild route from assigned collects",
   "routeLoadErrorTitle": "Could not load route",
   "routeUnknownError": "Unknown error",
+  "routeBuildingTitle": "Building your route…",
+  "routeBuildingBody": "Finding the best order for today's pickups. This takes a few seconds.",
   "routeEmptyTitle": "No route yet",
   "routeEmptyBody": "Assign collection requests to your driver account, then enable routing in the admin panel.",
   "refreshLabel": "Refresh",

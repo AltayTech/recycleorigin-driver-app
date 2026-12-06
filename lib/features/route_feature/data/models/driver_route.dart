@@ -15,6 +15,7 @@ class DriverRoute {
     this.totalDistanceM = 0,
     this.totalDurationS = 0,
     this.degraded = false,
+    this.refreshing = false,
   });
 
   factory DriverRoute.fromJson(Map<String, dynamic> json) {
@@ -38,6 +39,7 @@ class DriverRoute {
       totalDistanceM: (json['total_distance_m'] as num?)?.toInt() ?? 0,
       totalDurationS: (json['total_duration_s'] as num?)?.toInt() ?? 0,
       degraded: json['degraded'] as bool? ?? false,
+      refreshing: json['refreshing'] as bool? ?? false,
       stops: stopsJson
           .map((e) => RouteStop.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -63,6 +65,10 @@ class DriverRoute {
   /// Set by the backend when the optimizer was unavailable and a simple
   /// fallback ordered the stops.
   final bool degraded;
+
+  /// An updated route is being built in the background; this one stays
+  /// valid until it is ready.
+  final bool refreshing;
 
   /// Where the optimized path begins (driver position when it was built).
   RouteDepot get start => reportedStart ?? depot;

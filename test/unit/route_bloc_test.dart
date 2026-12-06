@@ -56,6 +56,28 @@ class _FailCompleteRepository extends _FakeRouteRepository {
   }
 }
 
+/// Answers "building" [buildingCalls] times, then returns the route.
+class _BuildingRepository extends _FakeRouteRepository {
+  _BuildingRepository(this.buildingCalls);
+
+  int buildingCalls;
+  int calls = 0;
+
+  @override
+  Future<Result<TodayRouteResult>> fetchTodayRoute({
+    bool rebuild = false,
+  }) async {
+    calls++;
+    if (buildingCalls > 0) {
+      buildingCalls--;
+      return const Success(
+        TodayRouteResult(building: true, retryAfterSeconds: 1),
+      );
+    }
+    return Success(TodayRouteResult(route: current));
+  }
+}
+
 void main() {
   blocTest<RouteBloc, RouteState>(
     'skip reloads today route as skipped',
@@ -89,6 +111,38 @@ void main() {
     await bloc.stream.firstWhere((s) => s.status == RouteStatus.loaded);
     expect(repo.skippedIds, <int>[1]);
     expect(bloc.state.route?.stops.single.status, 'skipped');
+    await bloc.close();
+  });
+
+  test('building route is polled until it is ready', () async {
+    final repo = _BuildingRepository(2);
+    final bloc = RouteBloc(repo, pollDelay: const Duration(milliseconds: 5));
+    final states = <RouteStatus>[];
+    final sub = bloc.stream.listen((s) => states.add(s.status));
+    bloc.add(RouteLoadRequested());
+    await bloc.stream
+        .firstWhere((s) => s.status == RouteStatus.loaded)
+        .timeout(const Duration(seconds: 2));
+    expect(repo.calls, 3);
+    expect(states.first, RouteStatus.loading);
+    expect(states, contains(RouteStatus.building));
+    // Polls are silent: no full-screen spinner after the first load.
+    expect(states.where((s) => s == RouteStatus.loading), hasLength(1));
+    await sub.cancel();
+    await bloc.close();
+  });
+
+  test('polling stops after maxPolls', () async {
+    final repo = _BuildingRepository(100);
+    final bloc = RouteBloc(
+      repo,
+      maxPolls: 2,
+      pollDelay: const Duration(milliseconds: 5),
+    );
+    bloc.add(RouteLoadRequested());
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(repo.calls, 3); // first load + 2 polls
+    expect(bloc.state.status, RouteStatus.building);
     await bloc.close();
   });
 }

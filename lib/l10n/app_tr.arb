@@ -402,6 +402,8 @@
   "routeRebuildTooltip": "Atanan toplamalardan rotayı yeniden oluştur",
   "routeLoadErrorTitle": "Rota yüklenemedi",
   "routeUnknownError": "Bilinmeyen hata",
+  "routeBuildingTitle": "Rotanız hazırlanıyor…",
+  "routeBuildingBody": "Bugünkü toplamalar için en iyi sıra bulunuyor. Bu birkaç saniye sürer.",
   "routeEmptyTitle": "Henüz rota yok",
   "routeEmptyBody": "Sürücü hesabınıza toplama istekleri atayın, ardından yönetici panelinde yönlendirmeyi etkinleştirin.",
   "refreshLabel": "Yenile",

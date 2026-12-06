@@ -50,6 +50,14 @@ class RouteRepository {
         emptyMessage: 'Unexpected response from server',
       );
     }
+    if (data['status'] == 'building') {
+      final retry = (data['retry_after_s'] as num?)?.toInt() ?? 3;
+      return TodayRouteResult(
+        building: true,
+        retryAfterSeconds: retry.clamp(1, 30),
+        emptyMessage: data['message'] as String?,
+      );
+    }
     final dynamic id = data['route_id'];
     if (id == null || (id is num && id == 0)) {
       return TodayRouteResult(

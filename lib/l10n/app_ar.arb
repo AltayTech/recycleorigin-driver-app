@@ -350,6 +350,8 @@
   "routeRebuildTooltip": "إعادة بناء المسار من طلبات الجمع المعينة",
   "routeLoadErrorTitle": "تعذر تحميل المسار",
   "routeUnknownError": "خطأ غير معروف",
+  "routeBuildingTitle": "جارٍ إنشاء مسارك…",
+  "routeBuildingBody": "نبحث عن أفضل ترتيب لعمليات الاستلام اليوم. يستغرق ذلك بضع ثوانٍ.",
   "routeEmptyTitle": "لا يوجد مسار بعد",
   "routeEmptyBody": "عيّن طلبات جمع إلى حساب السائق، ثم فعّل التوجيه في لوحة الإدارة.",
   "refreshLabel": "تحديث",

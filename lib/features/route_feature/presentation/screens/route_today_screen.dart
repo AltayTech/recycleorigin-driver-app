@@ -601,6 +601,17 @@ class _RouteTodayViewState extends State<_RouteTodayView> {
                       ),
                     );
                   }
+                  if (state.status == RouteStatus.building) {
+                    return _MessagePanel(
+                      icon: Icons.hourglass_top_rounded,
+                      title: l10n.routeBuildingTitle,
+                      body: l10n.routeBuildingBody,
+                      action: const SizedBox(
+                        width: 160,
+                        child: LinearProgressIndicator(),
+                      ),
+                    );
+                  }
                   if (state.status == RouteStatus.empty ||
                       state.route == null) {
                     return _MessagePanel(

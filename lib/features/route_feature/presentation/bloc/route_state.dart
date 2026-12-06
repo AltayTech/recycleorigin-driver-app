@@ -1,6 +1,6 @@
 part of 'route_bloc.dart';
 
-enum RouteStatus { initial, loading, loaded, empty, failure }
+enum RouteStatus { initial, loading, building, loaded, empty, failure }
 
 class RouteState {
   const RouteState({
