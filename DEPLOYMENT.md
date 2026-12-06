@@ -55,7 +55,7 @@ flutter run --release --flavor prod -t lib/main_prod.dart
 
 ## 4) Production artifacts
 
-> Use Flutter **3.50.1** (pinned in CI and `Dockerfile.ci`). Always pass `--flavor`:
+> Use Flutter **3.50.2** (pinned in CI; `Dockerfile.ci` stays on 3.50.1 until the 3.50.2 image is published). Always pass `--flavor`:
 > each flavor bundles only its own `assets/env/.env.<flavor>` (see `pubspec.yaml`).
 > Release builds fail fast if `android/key.properties` is missing.
 
